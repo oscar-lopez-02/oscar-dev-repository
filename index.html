@@ -7,64 +7,101 @@
     <title>Oscar Lopez | Engineering Portfolio</title>
     <style>
         html { scroll-behavior: smooth; }
-        
+        * { box-sizing: border-box; }
+
         /* Base Styling */
         body { margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; display: flex; background-color: #E5E5E0; } /* SPU Seattle Gray */
-        
+
         /* MODERN HARDWARE & EMBEDDED THEME: SPU Official Palette */
-        .sidebar { width: 250px; background-color: #3E2B2E; color: white; height: 100vh; position: fixed; padding-top: 30px; } /* SPU Warm Black */
+        .sidebar { width: 250px; background-color: #3E2B2E; color: white; height: 100vh; position: fixed; padding-top: 30px; overflow-y: auto; } /* SPU Warm Black */
         .sidebar img { width: 120px; height: 120px; border-radius: 50%; display: block; margin: 0 auto 20px; border: 2px solid #C7AF7F; object-fit: cover; } /* SPU Historic Gold */
         .sidebar a { display: block; color: #ccc; padding: 15px 30px; text-decoration: none; font-size: 18px; font-weight: 500; transition: 0.3s; }
-        .sidebar a:hover { background-color: #2D1E21; color: white; border-left: 4px solid #C7AF7F; padding-left: 26px; } /* Hover con Historic Gold */
-        
+        .sidebar a:hover { background-color: #2D1E21; color: white; border-left: 4px solid #C7AF7F; padding-left: 26px; }
+        .sidebar-links { margin-top: 30px; border-top: 1px solid #5A4347; padding-top: 10px; }
+        .sidebar-links a { font-size: 16px; color: #C7AF7F; padding: 10px 30px; }
+
         /* Main Content Area */
-        .main-content { margin-left: 250px; padding: 50px; width: 100%; max-width: 900px; }
+        .main-content { margin-left: 250px; padding: 50px; width: 100%; max-width: 980px; }
         .section { min-height: 85vh; padding-top: 20px; margin-bottom: 40px; }
         h1 { font-size: 42px; margin-bottom: 10px; color: #1E1E1E; }
         .subtitle { font-size: 18px; color: #555; margin-top: 5px; margin-bottom: 40px; }
-        
+
         /* Headers */
         .domain-category { margin-top: 40px; margin-bottom: 20px; border-bottom: 2px solid #ddd; padding-bottom: 10px; color: #1E1E1E; font-size: 24px; font-weight: bold; }
-        
+
         /* Cards & Buttons */
-        .card { background: white; padding: 25px; border: 1px solid #e0e0e0; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
-        .card h4 { margin: 0 0 10px 0; font-size: 22px; color: #651D32; } /* SPU Legacy Maroon 1 */
+        .card { background: white; padding: 25px; border: 1px solid #e0e0e0; border-left: 4px solid #651D32; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .card h4 { margin: 0 0 8px 0; font-size: 22px; color: #651D32; } /* SPU Legacy Maroon 1 */
         .card p { color: #555; line-height: 1.6; }
         .card ul { color: #555; line-height: 1.6; padding-left: 20px; }
-        .card a.btn { display: inline-block; margin-top: 15px; background-color: #eee; padding: 10px 15px; border-radius: 5px; color: #333; text-decoration: none; font-weight: bold; font-size: 14px; transition: 0.2s; border: 1px solid #ccc; }
-        .card a.btn:hover { background-color: #651D32; color: white; border-color: #651D32; } /* SPU Legacy Maroon 1 */
+        .card a.btn { display: inline-block; margin-top: 14px; background-color: #eee; padding: 10px 15px; border-radius: 5px; color: #333; text-decoration: none; font-weight: bold; font-size: 14px; transition: 0.2s; border: 1px solid #ccc; }
+        .card a.btn:hover { background-color: #651D32; color: white; border-color: #651D32; }
+        .card a.btn-disabled { opacity: 0.7; cursor: default; }
+        .card a.btn-disabled:hover { background-color: #eee; color: #333; border-color: #ccc; }
+
+        /* Project Cards with 3:2 Thumbnails & Hover */
+        .project-card { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+        .project-card:hover { transform: translateY(-2px); box-shadow: 0 8px 16px rgba(0,0,0,0.09); }
+        .project-info { flex: 1; min-width: 0; }
+        .project-meta { font-size: 14px; color: #651D32; font-weight: bold; margin: 0 0 10px 0; }
+        .project-thumb-wrap { flex: 0 0 240px; width: 240px; height: 160px; border-radius: 6px; overflow: hidden; border: 1px solid #e0e0e0; background-color: #ffffff; align-self: center; }
+        .project-thumb { width: 100%; height: 100%; display: block; object-fit: cover; }
+        .project-thumb.contain { object-fit: contain; padding: 4px; }
+
+        /* Skill Tags (Pills) */
+        .skills-block { margin-top: 12px; }
+        .skills-label { display: block; font-size: 13px; font-weight: bold; color: #1E1E1E; margin-bottom: 6px; }
+        .skills-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+        .skill-tag { background-color: #F4EFF0; color: #651D32; border: 1px solid #E2D4D8; border-radius: 999px; padding: 3px 10px; font-size: 12.5px; font-weight: 600; line-height: 1.4; }
 
         /* Skills List */
         .skills-list { padding-left: 20px; color: #555; line-height: 1.8; }
         .skills-list li { margin-bottom: 12px; }
         .skills-list strong { color: #1E1E1E; }
+
+        /* Responsive Mobile Layout */
+        @media (max-width: 850px) {
+            body { flex-direction: column; }
+            .sidebar { width: 100%; height: auto; position: static; padding: 20px 15px; text-align: center; }
+            .sidebar img { width: 90px; height: 90px; margin-bottom: 12px; }
+            .sidebar-nav, .sidebar-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+            .sidebar a { padding: 8px 14px; font-size: 15px; border-radius: 5px; }
+            .sidebar a:hover { border-left: none; padding-left: 14px; }
+            .sidebar-links { margin-top: 10px; padding-top: 10px; }
+            .sidebar-links a { font-size: 14px; padding: 6px 12px; }
+            .main-content { margin-left: 0; padding: 25px 20px; max-width: 100%; }
+            .project-card { flex-direction: column-reverse; gap: 16px; }
+            .project-thumb-wrap { flex: none; width: 100%; max-width: 360px; height: auto; aspect-ratio: 3 / 2; align-self: flex-start; }
+        }
     </style>
 </head>
 <body>
 
     <div class="sidebar">
         <img src="assets/profile.jpg" alt="Oscar Lopez Profile">
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#experience">Experience</a>
-        
-        <div style="margin-top: 30px; border-top: 1px solid #5A4347; padding-top: 10px;">
-            <a href="https://github.com/oscar-lopez-02" target="_blank" style="font-size: 16px; color: #C7AF7F; padding: 10px 30px;">GitHub Profile &nearr;</a>
-            <a href="https://www.linkedin.com/in/oscar-lopezhz/" target="_blank" style="font-size: 16px; color: #C7AF7F; padding: 10px 30px;">LinkedIn Profile &nearr;</a>
-            <a href="assets/Resume_Oscar_Lopez_2026.pdf" target="_blank" style="font-size: 16px; color: #C7AF7F; padding: 10px 30px;">Resume (PDF) &nearr;</a>
+        <div class="sidebar-nav">
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#experience">Experience</a>
+        </div>
+
+        <div class="sidebar-links">
+            <a href="https://github.com/oscar-lopez-02" target="_blank">GitHub Profile &nearr;</a>
+            <a href="https://www.linkedin.com/in/oscar-lopezhz/" target="_blank">LinkedIn Profile &nearr;</a>
+            <a href="assets/Resume_Oscar_Lopez_2026.pdf" target="_blank">Resume (PDF) &nearr;</a>
         </div>
     </div>
 
     <div class="main-content">
-        
+
         <div id="about" class="section">
             <h1 style="margin-bottom: 5px;">Oscar Lopez</h1>
             <p style="font-size: 20px; color: #651D32; font-weight: 600; margin-top: 0; margin-bottom: 25px;">
                 Senior Electrical Engineering Student | Seattle Pacific University <br>
                 <span style="font-size: 16px; color: #666; font-weight: normal;">Expected Graduation: June 2027</span>
             </p>
-            
-            <div class="card" style="border-left: 4px solid #651D32;">
+
+            <div class="card">
                 <h2 style="margin-top: 0; color: #1E1E1E;">About Me</h2>
                 <p>I am a Senior Electrical Engineering student with a minor in Computer Engineering at Seattle Pacific University. My technical focus is on embedded systems, microcontroller firmware, and electrical integration.</p>
                 <p>Currently, I serve as the Electrical Engineering lead for a multidisciplinary Senior Design Capstone team developing an AI-powered home assistant rover. My work centers on bridging physical hardware with control software through embedded firmware development, electromechanical integration, and ROS 2 / MoveIt 2 robotic control.</p>
@@ -89,80 +126,213 @@
                 <p>I pursue industry-standard certifications to complement my academic coursework with practical engineering tools. I earned the Altium Education Certified PCB Design credential in May 2026, gaining hands-on experience in schematic capture and PCB layout. Additionally, I am preparing for the MathWorks Certified MATLAB Associate exam (Scheduled December 2026) to validate my proficiency in data analysis, algorithm development, and numerical computation.</p>
             </div>
         </div>
-        
+
         <div id="projects" class="section">
             <h1 style="margin-bottom: 5px;">Projects</h1>
             <p class="subtitle">A collection of my work spanning hardware design, embedded systems, and software algorithms.</p>
-           
+
             <div class="domain-category">Robotics, PCB &amp; Systems Integration</div>
 
-            <div class="card">
-                <h4>AI Home Assistant Rover (Senior Design Capstone)</h4>
-                <p style="font-size: 14px; color: #651D32; font-weight: bold; margin: 0 0 10px 0;">Team Project (5 Members) | Role: Electrical Engineering Lead</p>
-                <p>Developing an AI-powered home assistant rover&mdash;designed to support older adults with everyday domestic tasks&mdash;equipped with a 6-DOF robotic arm and SLAM navigation. As the Electrical Engineering lead, I lead electrical integration, embedded firmware development, and ROS 2 / MoveIt 2 control across the robotic arm, differential drivetrain, onboard sensors, and user interface components, integrating directly with a Computer Science team handling LLM implementation and spatial mapping.</p>
-                <p><strong>Skills Displayed:</strong> Embedded Firmware, ROS 2 / MoveIt 2, Electromechanical &amp; Systems Integration, Power Distribution, Microcontroller Interfacing.</p>
-                <a href="https://oscar-lopez-02.github.io/senior_design_project-ai_rover/" class="btn">View Technical Details &rarr;</a>
+            <div class="card project-card">
+                <div class="project-info">
+                    <h4>AI Home Assistant Rover (Senior Design Capstone)</h4>
+                    <p class="project-meta">Team Project (5 Members) | Role: Electrical Engineering Lead</p>
+                    <p>Developing an AI-powered home assistant rover&mdash;designed to support older adults with everyday domestic tasks&mdash;equipped with a 6-DOF robotic arm and SLAM navigation. As the Electrical Engineering lead, I lead electrical integration, embedded firmware development, and ROS 2 / MoveIt 2 control across the robotic arm, differential drivetrain, onboard sensors, and user interface components, integrating directly with a Computer Science team handling LLM implementation and spatial mapping.</p>
+                    <div class="skills-block">
+                        <span class="skills-label">Skills Displayed:</span>
+                        <div class="skills-tags">
+                            <span class="skill-tag">Embedded Firmware</span>
+                            <span class="skill-tag">ROS 2 / MoveIt 2</span>
+                            <span class="skill-tag">Systems Integration</span>
+                            <span class="skill-tag">Power Distribution</span>
+                            <span class="skill-tag">Microcontroller Interfacing</span>
+                        </div>
+                    </div>
+                    <a href="https://oscar-lopez-02.github.io/senior_design_project-ai_rover/" class="btn">View Technical Details &rarr;</a>
+                </div>
+                <div class="project-thumb-wrap">
+                    <img src="assets/rover_overview.png" alt="AI Home Assistant Rover CAD Overview" class="project-thumb">
+                </div>
             </div>
 
-            <div class="card">
-                <h4>Constant-Current Electronic Active Load with Thermal Protection (PCB)</h4>
-                <p style="font-size: 14px; color: #651D32; font-weight: bold; margin: 0 0 10px 0;">Solo Project | Role: Sole Hardware &amp; PCB Designer</p>
-                <p>Designed a compact constant-current electronic active load PCB in Altium Designer, integrating reverse-polarity protection, a 3.3 V LDO regulator, a power MOSFET current-sink stage, and analog thermal protection with over-temperature warning and automatic shutdown. Soldered surface-mount (SMD) components and bench-validated the power, load, and thermal protection stages to verify reliable shutdown response.</p>
-                <p><strong>Skills Displayed:</strong> Altium Designer, PCB Layout &amp; Routing, Analog Circuit Design, SMD Soldering, Benchtop Testing &amp; Validation.</p>
-                <a href="#" onclick="return false;" class="btn" style="opacity: 0.7; cursor: default;">Technical Details Coming Soon</a>
+            <div class="card project-card">
+                <div class="project-info">
+                    <h4>Constant-Current Electronic Active Load with Thermal Protection (PCB)</h4>
+                    <p class="project-meta">Solo Project | Role: Sole Hardware &amp; PCB Designer</p>
+                    <p>Designed a compact constant-current electronic active load PCB in Altium Designer, integrating reverse-polarity protection, a 3.3 V LDO regulator, a power MOSFET current-sink stage, and analog thermal protection with over-temperature warning and automatic shutdown. Soldered surface-mount (SMD) components and bench-validated the power, load, and thermal protection stages to verify reliable shutdown response.</p>
+                    <div class="skills-block">
+                        <span class="skills-label">Skills Displayed:</span>
+                        <div class="skills-tags">
+                            <span class="skill-tag">Altium Designer</span>
+                            <span class="skill-tag">PCB Layout &amp; Routing</span>
+                            <span class="skill-tag">Analog Circuit Design</span>
+                            <span class="skill-tag">SMD Soldering</span>
+                            <span class="skill-tag">Benchtop Validation</span>
+                        </div>
+                    </div>
+                    <a href="#" onclick="return false;" class="btn btn-disabled">Technical Details Coming Soon</a>
+                </div>
+                <div class="project-thumb-wrap">
+                    <img src="assets/pcb_active_load_overview.png" alt="Electronic Active Load PCB Overview" class="project-thumb">
+                </div>
             </div>
 
-            <div class="card">
-                <h4>Automated Scrap Metal Sorter &mdash; The Custodians (Junior Design)</h4>
-                <p style="font-size: 14px; color: #651D32; font-weight: bold; margin: 0 0 10px 0;">Team Project (5 Members) | Role: Electrical &amp; Firmware Integration</p>
-                <p>Built a batch-processing automated sorting system capable of separating up to 2 lbs of mixed scrap metal per cycle. Integrated a microcontroller-driven stepper linear actuator with a dual-electromagnet head, a geared rotation servo arm, an active drop-tray mechanism, and time-filtered bin capacity sensors with LED status indicators.</p>
-                <p><strong>Skills Displayed:</strong> Microcontroller Programming, Motor &amp; Servo Control, Sensor Filtering, Multi-Voltage Wiring, Electromechanical Integration.</p>
-                <a href="#" onclick="return false;" class="btn" style="opacity: 0.7; cursor: default;">Technical Details Coming Soon</a>
+            <div class="card project-card">
+                <div class="project-info">
+                    <h4>Automated Scrap Metal Sorter &mdash; The Custodians (Junior Design)</h4>
+                    <p class="project-meta">Team Project (5 Members) | Role: Electrical &amp; Firmware Integration</p>
+                    <p>Built a batch-processing automated sorting system capable of separating up to 2 lbs of mixed scrap metal per cycle. Integrated a microcontroller-driven stepper linear actuator with a dual-electromagnet head, a geared rotation servo arm, an active drop-tray mechanism, and time-filtered bin capacity sensors with LED status indicators.</p>
+                    <div class="skills-block">
+                        <span class="skills-label">Skills Displayed:</span>
+                        <div class="skills-tags">
+                            <span class="skill-tag">Microcontroller Programming</span>
+                            <span class="skill-tag">Motor &amp; Servo Control</span>
+                            <span class="skill-tag">Sensor Filtering</span>
+                            <span class="skill-tag">Multi-Voltage Wiring</span>
+                            <span class="skill-tag">Electromechanical Integration</span>
+                        </div>
+                    </div>
+                    <a href="#" onclick="return false;" class="btn btn-disabled">Technical Details Coming Soon</a>
+                </div>
+                <div class="project-thumb-wrap">
+                    <img src="assets/scrap_sorter_overview.png" alt="Automated Scrap Metal Sorter CAD Overview" class="project-thumb contain">
+                </div>
             </div>
 
             <div class="domain-category">Analog &amp; Hardware Design</div>
-            <div class="card">
-                <h4>25 kHz Active Bandpass Filter (Frequency Detector)</h4>
-                <p style="font-size: 14px; color: #651D32; font-weight: bold; margin: 0 0 10px 0;">Solo Project | Role: Sole Circuit Designer</p>
-                <p>Designed and built an 8th-order cascaded Sallen-Key active filter using a TL084 quad op-amp to isolate a 25 kHz target frequency as part of a multi-frequency IR audio detection system, achieving sharp stopband attenuation.</p>
-                <p><strong>Skills Displayed:</strong> Active Filter Design, Op-Amp Circuit Analysis, Breadboard Prototyping, Oscilloscope &amp; Function Generator Testing.</p>
-                <a href="Analog-and-Hardware/25kHz-Bandpass-Filter/index.html" class="btn">View Technical Details &rarr;</a>
+
+            <div class="card project-card">
+                <div class="project-info">
+                    <h4>Benchtop Linear Power Supply (Electronics 1 PCB)</h4>
+                    <p class="project-meta">Solo Project | Role: Sole Hardware &amp; PCB Designer</p>
+                    <p>Designed and assembled a multi-rail benchtop linear power supply PCB that converts a 120 Vrms, 60 Hz AC input into stable DC outputs. The input is stepped down through a transformer, converted via full-wave bridge rectifiers, smoothed with filter capacitors, and fed into linear regulation stages providing positive and negative adjustable rails, three fixed rails (+12 V, &minus;12 V, and +5 V), and an isolated +0 V to +10 V variable output buffered by an operational amplifier.</p>
+                    <div class="skills-block">
+                        <span class="skills-label">Skills Displayed:</span>
+                        <div class="skills-tags">
+                            <span class="skill-tag">PCB Design &amp; Assembly</span>
+                            <span class="skill-tag">AC-DC Power Conversion</span>
+                            <span class="skill-tag">Linear Voltage Regulation</span>
+                            <span class="skill-tag">Op-Amp Buffer Circuits</span>
+                            <span class="skill-tag">Benchtop Testing</span>
+                        </div>
+                    </div>
+                    <a href="#" onclick="return false;" class="btn btn-disabled">Technical Details Coming Soon</a>
+                </div>
+                <div class="project-thumb-wrap">
+                    <img src="assets/pcb_converter_overview.jpg" alt="Benchtop Linear Power Supply PCB Overview" class="project-thumb contain">
+                </div>
+            </div>
+
+            <div class="card project-card">
+                <div class="project-info">
+                    <h4>25 kHz Active Bandpass Filter (Frequency Detector)</h4>
+                    <p class="project-meta">Solo Project | Role: Sole Circuit Designer</p>
+                    <p>Designed and built an 8th-order cascaded Sallen-Key active filter using a TL084 quad op-amp to isolate a 25 kHz target frequency as part of a multi-frequency IR audio detection system, achieving sharp stopband attenuation.</p>
+                    <div class="skills-block">
+                        <span class="skills-label">Skills Displayed:</span>
+                        <div class="skills-tags">
+                            <span class="skill-tag">Active Filter Design</span>
+                            <span class="skill-tag">Op-Amp Analysis</span>
+                            <span class="skill-tag">Breadboard Prototyping</span>
+                            <span class="skill-tag">Oscilloscope Testing</span>
+                        </div>
+                    </div>
+                    <a href="Analog-and-Hardware/25kHz-Bandpass-Filter/index.html" class="btn">View Technical Details &rarr;</a>
+                </div>
+                <div class="project-thumb-wrap">
+                    <img src="assets/filter_25khz_overview.png" alt="25 kHz Active Bandpass Filter Breadboard" class="project-thumb">
+                </div>
             </div>
 
             <div class="domain-category">Embedded Systems</div>
-            <div class="card">
-                <h4>Pill Pusher: Automated RFID Medication Dispenser</h4>
-                <p style="font-size: 14px; color: #651D32; font-weight: bold; margin: 0 0 10px 0;">Team Project (5 Members) | Role: Concept Lead &amp; I2C OLED Display Firmware</p>
-                <p>Collaborated with a team in EE 3280: Microcontroller System Design to design a secure medication dispenser from a randomized component kit. I pitched the core concept and was responsible for programming the I2C SSD1306 OLED display interface. Each team member developed the header and main test files for their specific hardware module, and we subsequently worked together to integrate the hardware and finalize the system code.</p>
-                <p><strong>Skills Displayed:</strong> Embedded Programming, I2C Communication Protocol, Modular Firmware Design, Hardware-Software Team Integration.</p>
-                <a href="Embedded-Systems/Pill-Pusher/index.html" class="btn">View Project Details &rarr;</a>
+
+            <div class="card project-card">
+                <div class="project-info">
+                    <h4>Pill Pusher: Automated RFID Medication Dispenser</h4>
+                    <p class="project-meta">Team Project (5 Members) | Role: Concept Lead &amp; I2C OLED Display Firmware</p>
+                    <p>Collaborated with a team in EE 3280: Microcontroller System Design to design a secure medication dispenser from a randomized component kit. I pitched the core concept and was responsible for programming the I2C SSD1306 OLED display interface. Each team member developed the header and main test files for their specific hardware module, and we subsequently worked together to integrate the hardware and finalize the system code.</p>
+                    <div class="skills-block">
+                        <span class="skills-label">Skills Displayed:</span>
+                        <div class="skills-tags">
+                            <span class="skill-tag">Embedded Programming</span>
+                            <span class="skill-tag">I2C Protocol</span>
+                            <span class="skill-tag">Modular Firmware</span>
+                            <span class="skill-tag">Hardware-Software Integration</span>
+                        </div>
+                    </div>
+                    <a href="Embedded-Systems/Pill-Pusher/index.html" class="btn">View Project Details &rarr;</a>
+                </div>
+                <div class="project-thumb-wrap">
+                    <img src="assets/pill_pusher_overview.png" alt="Pill Pusher CAD Overview" class="project-thumb contain">
+                </div>
             </div>
 
             <div class="domain-category">Power &amp; Energy Systems</div>
-            <div class="card">
-                <h4>Power Systems Analysis</h4>
-                <p style="font-size: 14px; color: #651D32; font-weight: bold; margin: 0 0 10px 0;">Solo Project | Role: Sole Analyst</p>
-                <p>Projects encompassing Load Flow (Power Flow) Analysis and Fault Analysis.</p>
-                <p><strong>Skills Displayed:</strong> Power Flow Analysis, Fault Analysis, Power System Simulation (PSCAD / MATLAB).</p>
-                <a href="#" onclick="return false;" class="btn" style="opacity: 0.7; cursor: default;">Technical Details Coming Soon</a>
+
+            <div class="card project-card">
+                <div class="project-info">
+                    <h4>Power Systems Analysis</h4>
+                    <p class="project-meta">Team Project (4 Members) | Role: Fault Analysis</p>
+                    <p>Projects encompassing Load Flow (Power Flow) Analysis and Fault Analysis.</p>
+                    <div class="skills-block">
+                        <span class="skills-label">Skills Displayed:</span>
+                        <div class="skills-tags">
+                            <span class="skill-tag">Fault Analysis</span>
+                            <span class="skill-tag">Power Flow Analysis</span>
+                            <span class="skill-tag">PSCAD / MATLAB</span>
+                        </div>
+                    </div>
+                    <a href="#" onclick="return false;" class="btn btn-disabled">Technical Details Coming Soon</a>
+                </div>
+                <div class="project-thumb-wrap">
+                    <img src="assets/power_systems_overview.png" alt="Three-Bus Power Systems Single-Line Diagram" class="project-thumb contain">
+                </div>
             </div>
 
             <div class="domain-category">Software &amp; Algorithms</div>
-            <div class="card">
-                <h4>C++ Data Structures</h4>
-                <p style="font-size: 14px; color: #651D32; font-weight: bold; margin: 0 0 10px 0;">Solo Project | Role: Sole Developer</p>
-                <p>Implementation of custom Hash Tables and Search Trees for optimized data retrieval and sorting.</p>
-                <p><strong>Skills Displayed:</strong> C++, Data Structures (Hash Tables, Search Trees), Algorithm Optimization.</p>
-                <a href="#" onclick="return false;" class="btn" style="opacity: 0.7; cursor: default;">Technical Details Coming Soon</a>
+
+            <div class="card project-card">
+                <div class="project-info">
+                    <h4>C++ Data Structures</h4>
+                    <p class="project-meta">Solo Project | Role: Sole Developer</p>
+                    <p>Implementation of custom Hash Tables and Search Trees for optimized data retrieval and sorting.</p>
+                    <div class="skills-block">
+                        <span class="skills-label">Skills Displayed:</span>
+                        <div class="skills-tags">
+                            <span class="skill-tag">C++</span>
+                            <span class="skill-tag">Hash Tables</span>
+                            <span class="skill-tag">Search Trees</span>
+                            <span class="skill-tag">Algorithm Optimization</span>
+                        </div>
+                    </div>
+                    <a href="#" onclick="return false;" class="btn btn-disabled">Technical Details Coming Soon</a>
+                </div>
+                <div class="project-thumb-wrap">
+                    <img src="assets/data_structures_overview.png" alt="Data Structures Tree Diagram" class="project-thumb contain">
+                </div>
             </div>
 
             <div class="domain-category">Mechanical Design &amp; CAD</div>
-            <div class="card">
-                <h4>SolidWorks Parametric Modeling</h4>
-                <p style="font-size: 14px; color: #651D32; font-weight: bold; margin: 0 0 10px 0;">Solo Project | Role: Sole CAD Designer</p>
-                <p>CSWA practice problems focusing on parametric modeling, mass properties, and specific material assignments (AISI 1020 Steel).</p>
-                <p><strong>Skills Displayed:</strong> SolidWorks, 3D Parametric Modeling, Mass Properties &amp; Material Analysis.</p>
-                <a href="#" onclick="return false;" class="btn" style="opacity: 0.7; cursor: default;">Technical Details Coming Soon</a>
+
+            <div class="card project-card">
+                <div class="project-info">
+                    <h4>SolidWorks Parametric Modeling</h4>
+                    <p class="project-meta">Solo Project | Role: Sole CAD Designer</p>
+                    <p>CSWA practice problems focusing on parametric modeling, mass properties, and specific material assignments (AISI 1020 Steel).</p>
+                    <div class="skills-block">
+                        <span class="skills-label">Skills Displayed:</span>
+                        <div class="skills-tags">
+                            <span class="skill-tag">SolidWorks</span>
+                            <span class="skill-tag">3D Parametric Modeling</span>
+                            <span class="skill-tag">Mass Properties</span>
+                            <span class="skill-tag">Material Analysis</span>
+                        </div>
+                    </div>
+                    <a href="#" onclick="return false;" class="btn btn-disabled">Technical Details Coming Soon</a>
+                </div>
+                <div class="project-thumb-wrap">
+                    <img src="assets/solidworks_overview.png" alt="SolidWorks Parametric CAD Part" class="project-thumb contain">
+                </div>
             </div>
         </div>
 
@@ -199,7 +369,6 @@
                     <li>Quoted and purchased indirect materials for the Molding production area, including tools, equipment, metalworking supplies, stationery, and consumables, while ensuring expenses remained within the budget.</li>
                 </ul>
             </div>
-            
         </div>
 
     </div>
